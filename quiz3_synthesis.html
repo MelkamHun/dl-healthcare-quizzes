@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz 3 — Final Synthesis | Deep Learning in Healthcare</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f4f8;min-height:100vh;display:flex;justify-content:center;padding:20px}
+.container{max-width:640px;width:100%}
+.header{background:#00407A;color:#fff;padding:24px;border-radius:12px 12px 0 0;text-align:center}
+.header h1{font-size:1.3rem;margin-bottom:4px}
+.header p{font-size:0.85rem;opacity:0.8}
+.badge{display:inline-block;background:#116E8A;color:#fff;font-weight:700;font-size:0.75rem;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.card{background:#fff;border-radius:0 0 12px 12px;padding:24px;box-shadow:0 4px 20px rgba(0,0,0,0.08)}
+.name-input{width:100%;padding:12px 16px;border:2px solid #e2e8f0;border-radius:8px;font-size:1rem;margin:8px 0 20px;transition:border 0.2s}
+.name-input:focus{outline:none;border-color:#1D8DB0}
+label.name-label{font-weight:600;color:#00407A;font-size:0.9rem}
+.question{margin-bottom:24px;padding:16px;background:#f8fafc;border-radius:8px;border-left:4px solid #116E8A}
+.question h3{font-size:0.95rem;color:#00407A;margin-bottom:12px}
+.question .qnum{display:inline-block;background:#116E8A;color:#fff;width:24px;height:24px;border-radius:50%;text-align:center;line-height:24px;font-size:0.75rem;margin-right:8px}
+.option{display:block;padding:10px 14px;margin:6px 0;border:2px solid #e2e8f0;border-radius:8px;cursor:pointer;transition:all 0.2s;font-size:0.9rem}
+.option:hover{border-color:#52BDEC;background:#f0f9ff}
+.option input{margin-right:10px;accent-color:#1D8DB0}
+.option.selected{border-color:#1D8DB0;background:#e6f7ff}
+.btn{display:block;width:100%;padding:14px;background:#00407A;color:#fff;border:none;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer;margin-top:20px;transition:background 0.2s}
+.btn:hover{background:#1D8DB0}
+.result{display:none;text-align:center;padding:24px}
+.result .score{font-size:3rem;font-weight:700;color:#00407A}
+.result .out-of{font-size:1.2rem;color:#64748b}
+.result .feedback{margin-top:16px;padding:16px;border-radius:8px;font-size:0.9rem}
+.correct{background:#dcfce7;color:#166534;border:1px solid #86efac}
+.incorrect{background:#fef2f2;color:#991b1b;border:1px solid #fca5a5}
+.review .q-review{padding:12px;margin:8px 0;border-radius:8px;font-size:0.85rem;text-align:left}
+.footer{text-align:center;margin-top:16px;font-size:0.75rem;color:#94a3b8}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+  <div class="badge">QUIZ 3 — FINAL SYNTHESIS</div>
+  <h1>Deployment Challenges & Real-World Impact</h1>
+  <p>Deep Learning Algorithms in Healthcare — Dr. Melkamu H. Asmare</p>
+</div>
+<div class="card">
+  <form id="quizForm">
+    <label class="name-label">Your Name</label>
+    <input type="text" class="name-input" id="studentName" placeholder="Enter your full name" required>
+
+    <div class="question" data-correct="1">
+      <h3><span class="qnum">1</span>A hospital deploys a chest X-ray AI. After 6 months, performance drops significantly. Most likely cause?</h3>
+      <label class="option"><input type="radio" name="q1" value="0">The neural network's weights spontaneously degraded</label>
+      <label class="option"><input type="radio" name="q1" value="1">Data distribution shift — new scanner, changed demographics, or protocol change</label>
+      <label class="option"><input type="radio" name="q1" value="2">The model overfitted to data it processed during deployment</label>
+      <label class="option"><input type="radio" name="q1" value="3">Deep learning models have a fixed 'lifespan' of ~6 months</label>
+    </div>
+
+    <div class="question" data-correct="1">
+      <h3><span class="qnum">2</span>Which combination best addresses deploying a DL model in a rural Indonesian clinic?</h3>
+      <label class="option"><input type="radio" name="q2" value="0">Largest model + high-bandwidth cloud inference</label>
+      <label class="option"><input type="radio" name="q2" value="1">Quantized MobileNet + on-device inference + simple UI + periodic sync</label>
+      <label class="option"><input type="radio" name="q2" value="2">Train from scratch using only local data</label>
+      <label class="option"><input type="radio" name="q2" value="3">Wait until 100% accuracy on international benchmarks before deploying</label>
+    </div>
+
+    <div class="question" data-correct="2">
+      <h3><span class="qnum">3</span>A dermatology AI shows 95% accuracy overall but only 75% on darker skin tones. What is the best first action?</h3>
+      <label class="option"><input type="radio" name="q3" value="0">Deploy anyway since 95% overall accuracy is excellent</label>
+      <label class="option"><input type="radio" name="q3" value="1">Retrain with only dark-skin-tone images</label>
+      <label class="option"><input type="radio" name="q3" value="2">Diversify training data to include balanced representation, and report stratified metrics</label>
+      <label class="option"><input type="radio" name="q3" value="3">Remove skin tone as a feature from the model</label>
+    </div>
+
+    <div class="question" data-correct="0">
+      <h3><span class="qnum">4</span>Why is Grad-CAM important for clinical adoption of CNN-based diagnostic tools?</h3>
+      <label class="option"><input type="radio" name="q4" value="0">It shows clinicians which image regions influenced the AI's prediction, enabling verification</label>
+      <label class="option"><input type="radio" name="q4" value="1">It increases the model's accuracy by 10-15%</label>
+      <label class="option"><input type="radio" name="q4" value="2">It is required by all regulatory bodies worldwide</label>
+      <label class="option"><input type="radio" name="q4" value="3">It automatically corrects diagnostic errors</label>
+    </div>
+
+    <div class="question" data-correct="2">
+      <h3><span class="qnum">5</span>What is the primary advantage of federated learning for healthcare AI?</h3>
+      <label class="option"><input type="radio" name="q5" value="0">It always produces more accurate models than centralized training</label>
+      <label class="option"><input type="radio" name="q5" value="1">It eliminates the need for data labeling</label>
+      <label class="option"><input type="radio" name="q5" value="2">Multiple hospitals can collaboratively train models without sharing patient data</label>
+      <label class="option"><input type="radio" name="q5" value="3">It works only with image data, not clinical text</label>
+    </div>
+
+    <button type="submit" class="btn">Submit Answers</button>
+  </form>
+
+  <div class="result" id="resultPanel">
+    <div class="score" id="scoreVal"></div>
+    <div class="out-of">out of 5 correct</div>
+    <div class="feedback" id="feedbackMsg"></div>
+    <div class="review" id="reviewPanel"></div>
+  </div>
+</div>
+<div class="footer">KU Leuven — BINUS University Guest Lecture — April 25, 2026</div>
+</div>
+<script>
+document.querySelectorAll('.option').forEach(opt=>{
+  opt.addEventListener('click',function(){
+    const q=this.closest('.question');
+    q.querySelectorAll('.option').forEach(o=>o.classList.remove('selected'));
+    this.classList.add('selected');
+    this.querySelector('input').checked=true;
+  });
+});
+document.getElementById('quizForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const name=document.getElementById('studentName').value.trim();
+  if(!name){alert('Please enter your name.');return;}
+  let score=0;
+  const answers=['q1','q2','q3','q4','q5'];
+  const correctAnswers=[1,1,2,0,2];
+  const explanations=[
+    "Data distribution shift is the #1 cause of post-deployment performance drops. New scanners, protocol changes, or demographic shifts alter the input distribution the model was trained on.",
+    "Edge-first deployment (quantized MobileNet + on-device + simple UI) is designed for resource-constrained settings. Cloud inference fails without reliable internet.",
+    "Diversifying training data and reporting stratified metrics is the proper approach. Deploying with known disparities is unethical; training only on one subgroup creates new biases.",
+    "Grad-CAM provides visual explanations — highlighting which regions the CNN used for its decision. This lets clinicians verify the AI is 'looking at' the right anatomy, building trust.",
+    "Federated learning enables collaborative model training across hospitals while patient data never leaves each institution — critical for GDPR/HIPAA compliance."
+  ];
+  let html='';
+  answers.forEach((q,i)=>{
+    const sel=document.querySelector(`input[name="${q}"]:checked`);
+    if(!sel){alert(`Please answer question ${i+1}.`);return;}
+    const correct=parseInt(sel.value)===correctAnswers[i];
+    if(correct)score++;
+    html+=`<div class="q-review ${correct?'correct':'incorrect'}"><strong>Q${i+1}: ${correct?'✓ Correct':'✗ Incorrect'}</strong> — ${explanations[i]}</div>`;
+  });
+  document.getElementById('scoreVal').textContent=score;
+  document.getElementById('feedbackMsg').className='feedback '+(score>=4?'correct':'incorrect');
+  document.getElementById('feedbackMsg').textContent=score>=4?`Outstanding, ${name}! You understand both the architectures AND the deployment challenges.`:`Good progress, ${name}! Review the deployment considerations below.`;
+  document.getElementById('reviewPanel').innerHTML=html;
+  document.getElementById('quizForm').style.display='none';
+  document.getElementById('resultPanel').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+</script>
+</body></html>

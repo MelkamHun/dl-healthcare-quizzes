@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz 2 — Architecture Matching | Deep Learning in Healthcare</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f4f8;min-height:100vh;display:flex;justify-content:center;padding:20px}
+.container{max-width:640px;width:100%}
+.header{background:#00407A;color:#fff;padding:24px;border-radius:12px 12px 0 0;text-align:center}
+.header h1{font-size:1.3rem;margin-bottom:4px}
+.header p{font-size:0.85rem;opacity:0.8}
+.badge{display:inline-block;background:#DD8A2E;color:#fff;font-weight:700;font-size:0.75rem;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.card{background:#fff;border-radius:0 0 12px 12px;padding:24px;box-shadow:0 4px 20px rgba(0,0,0,0.08)}
+.name-input{width:100%;padding:12px 16px;border:2px solid #e2e8f0;border-radius:8px;font-size:1rem;margin:8px 0 20px;transition:border 0.2s}
+.name-input:focus{outline:none;border-color:#1D8DB0}
+label.name-label{font-weight:600;color:#00407A;font-size:0.9rem}
+.question{margin-bottom:24px;padding:16px;background:#f8fafc;border-radius:8px;border-left:4px solid #DD8A2E}
+.question h3{font-size:0.95rem;color:#00407A;margin-bottom:12px}
+.question .qnum{display:inline-block;background:#DD8A2E;color:#fff;width:24px;height:24px;border-radius:50%;text-align:center;line-height:24px;font-size:0.75rem;margin-right:8px}
+.option{display:block;padding:10px 14px;margin:6px 0;border:2px solid #e2e8f0;border-radius:8px;cursor:pointer;transition:all 0.2s;font-size:0.9rem}
+.option:hover{border-color:#52BDEC;background:#f0f9ff}
+.option input{margin-right:10px;accent-color:#1D8DB0}
+.option.selected{border-color:#1D8DB0;background:#e6f7ff}
+.btn{display:block;width:100%;padding:14px;background:#00407A;color:#fff;border:none;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer;margin-top:20px;transition:background 0.2s}
+.btn:hover{background:#1D8DB0}
+.result{display:none;text-align:center;padding:24px}
+.result .score{font-size:3rem;font-weight:700;color:#00407A}
+.result .out-of{font-size:1.2rem;color:#64748b}
+.result .feedback{margin-top:16px;padding:16px;border-radius:8px;font-size:0.9rem}
+.correct{background:#dcfce7;color:#166534;border:1px solid #86efac}
+.incorrect{background:#fef2f2;color:#991b1b;border:1px solid #fca5a5}
+.review .q-review{padding:12px;margin:8px 0;border-radius:8px;font-size:0.85rem;text-align:left}
+.footer{text-align:center;margin-top:16px;font-size:0.75rem;color:#94a3b8}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+  <div class="badge">QUIZ 2 — ARCHITECTURE MATCHING</div>
+  <h1>Choosing the Right Architecture for Healthcare Data</h1>
+  <p>Deep Learning Algorithms in Healthcare — Dr. Melkamu H. Asmare</p>
+</div>
+<div class="card">
+  <form id="quizForm">
+    <label class="name-label">Your Name</label>
+    <input type="text" class="name-input" id="studentName" placeholder="Enter your full name" required>
+
+    <div class="question" data-correct="1">
+      <h3><span class="qnum">1</span>A hospital wants to automatically outline liver tumors on CT scans for radiation therapy planning. Which architecture?</h3>
+      <label class="option"><input type="radio" name="q1" value="0">ResNet-50 for image classification</label>
+      <label class="option"><input type="radio" name="q1" value="1">U-Net for pixel-level segmentation</label>
+      <label class="option"><input type="radio" name="q1" value="2">ClinicalBERT for text extraction</label>
+      <label class="option"><input type="radio" name="q1" value="3">GAN for image synthesis</label>
+    </div>
+
+    <div class="question" data-correct="2">
+      <h3><span class="qnum">2</span>A research team wants to extract drug-disease relationships from 500,000 PubMed abstracts. Best architecture?</h3>
+      <label class="option"><input type="radio" name="q2" value="0">U-Net for text segmentation</label>
+      <label class="option"><input type="radio" name="q2" value="1">CNN with ImageNet transfer learning</label>
+      <label class="option"><input type="radio" name="q2" value="2">BioBERT fine-tuned for relation extraction</label>
+      <label class="option"><input type="radio" name="q2" value="3">MobileNet for efficient inference</label>
+    </div>
+
+    <div class="question" data-correct="0">
+      <h3><span class="qnum">3</span>A rural clinic with no internet and basic Android phones needs TB screening from chest X-rays. Best approach?</h3>
+      <label class="option"><input type="radio" name="q3" value="0">Quantized MobileNet deployed on-device via TensorFlow Lite</label>
+      <label class="option"><input type="radio" name="q3" value="1">Full ResNet-152 running on a cloud GPU server</label>
+      <label class="option"><input type="radio" name="q3" value="2">U-Net with 3D volumetric processing</label>
+      <label class="option"><input type="radio" name="q3" value="3">GPT-4 via API call for each X-ray</label>
+    </div>
+
+    <div class="question" data-correct="2">
+      <h3><span class="qnum">4</span>An ICU wants to predict cardiac arrest 30 minutes in advance using continuous ECG and vital sign streams. Best architecture?</h3>
+      <label class="option"><input type="radio" name="q4" value="0">Standard 2D CNN designed for photographs</label>
+      <label class="option"><input type="radio" name="q4" value="1">U-Net for signal segmentation</label>
+      <label class="option"><input type="radio" name="q4" value="2">1D-CNN or LSTM for time-series prediction</label>
+      <label class="option"><input type="radio" name="q4" value="3">BERT for natural language understanding</label>
+    </div>
+
+    <div class="question" data-correct="1">
+      <h3><span class="qnum">5</span>A pathology lab wants to classify tissue samples as malignant vs. benign from whole-slide histopathology images. Best architecture?</h3>
+      <label class="option"><input type="radio" name="q5" value="0">LSTM for sequential tissue analysis</label>
+      <label class="option"><input type="radio" name="q5" value="1">CNN (e.g., DenseNet) with transfer learning and patch-based classification</label>
+      <label class="option"><input type="radio" name="q5" value="2">Transformer for text-based diagnosis</label>
+      <label class="option"><input type="radio" name="q5" value="3">Autoencoder for unsupervised clustering</label>
+    </div>
+
+    <button type="submit" class="btn">Submit Answers</button>
+  </form>
+
+  <div class="result" id="resultPanel">
+    <div class="score" id="scoreVal"></div>
+    <div class="out-of">out of 5 correct</div>
+    <div class="feedback" id="feedbackMsg"></div>
+    <div class="review" id="reviewPanel"></div>
+  </div>
+</div>
+<div class="footer">KU Leuven — BINUS University Guest Lecture — April 25, 2026</div>
+</div>
+<script>
+document.querySelectorAll('.option').forEach(opt=>{
+  opt.addEventListener('click',function(){
+    const q=this.closest('.question');
+    q.querySelectorAll('.option').forEach(o=>o.classList.remove('selected'));
+    this.classList.add('selected');
+    this.querySelector('input').checked=true;
+  });
+});
+document.getElementById('quizForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const name=document.getElementById('studentName').value.trim();
+  if(!name){alert('Please enter your name.');return;}
+  let score=0;
+  const answers=['q1','q2','q3','q4','q5'];
+  const correctAnswers=[1,2,0,2,1];
+  const explanations=[
+    "U-Net provides pixel-level segmentation masks — exactly what's needed to 'outline' tumor boundaries. ResNet classifies whole images but can't localize.",
+    "BioBERT is pre-trained on PubMed text and excels at biomedical NER and relation extraction. CNNs are for images, not text.",
+    "MobileNet quantized for TF Lite runs offline on basic Android devices — no internet, no cloud costs, no GPU needed. Perfect for resource-constrained settings.",
+    "ECG and vitals are time-series data. 1D-CNNs and LSTMs are designed for sequential/temporal patterns. 2D CNNs expect spatial image data.",
+    "Histopathology classification is an image classification task. CNNs with transfer learning work well, using patch-based processing for the gigapixel whole-slide images."
+  ];
+  let html='';
+  answers.forEach((q,i)=>{
+    const sel=document.querySelector(`input[name="${q}"]:checked`);
+    if(!sel){alert(`Please answer question ${i+1}.`);return;}
+    const correct=parseInt(sel.value)===correctAnswers[i];
+    if(correct)score++;
+    html+=`<div class="q-review ${correct?'correct':'incorrect'}"><strong>Q${i+1}: ${correct?'✓ Correct':'✗ Incorrect'}</strong> — ${explanations[i]}</div>`;
+  });
+  document.getElementById('scoreVal').textContent=score;
+  document.getElementById('feedbackMsg').className='feedback '+(score>=4?'correct':'incorrect');
+  document.getElementById('feedbackMsg').textContent=score>=4?`Excellent, ${name}! You can match architectures to clinical problems.`:`Good effort, ${name}! Review the rationale below.`;
+  document.getElementById('reviewPanel').innerHTML=html;
+  document.getElementById('quizForm').style.display='none';
+  document.getElementById('resultPanel').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+</script>
+</body></html>
